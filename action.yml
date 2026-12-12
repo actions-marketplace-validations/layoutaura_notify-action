@@ -1,0 +1,71 @@
+name: 'LayoutAura Notify (SMS, Email & Push)'
+description: 'Send transactional SMS, Email, and Push notifications with automatic provider failover via LayoutAura Notification Engine.'
+author: 'LayoutAura'
+branding:
+  icon: 'bell'
+  color: 'blue'
+
+inputs:
+  client_id:
+    description: 'LayoutAura App X-Client-Id'
+    required: true
+  client_secret:
+    description: 'LayoutAura App X-Client-Secret'
+    required: true
+  channel:
+    description: 'Notification channel: sms, email, or push'
+    required: true
+    default: 'email'
+  provider:
+    description: 'Provider slug (e.g. resend, brevo, smtp, msg91, android_sms, twilio, fast2sms, web_push, fcm, apns). Leave empty for push auto-routing.'
+    required: false
+    default: ''
+  to:
+    description: 'Recipient phone number (E.164), email address, or push user_id'
+    required: true
+  subject:
+    description: 'Email subject (required for email channel unless template_id provides it)'
+    required: false
+    default: ''
+  title:
+    description: 'Push notification title (for push channel)'
+    required: false
+    default: ''
+  message:
+    description: 'Message body (SMS text, Email HTML/text, or Push body)'
+    required: false
+    default: ''
+  url:
+    description: 'Click URL for push notifications'
+    required: false
+    default: ''
+  template_id:
+    description: 'Optional LayoutAura Template ID'
+    required: false
+    default: ''
+  variables:
+    description: 'Optional JSON object of template variables (e.g. {"env":"production"})'
+    required: false
+    default: ''
+  failover:
+    description: 'Enable automatic provider failover (true/false)'
+    required: false
+    default: 'false'
+  priority_order:
+    description: 'Optional JSON array of provider slugs for failover (e.g. ["resend","brevo","smtp"])'
+    required: false
+    default: ''
+  base_url:
+    description: 'LayoutAura API base URL'
+    required: false
+    default: 'https://layoutaura.com/api'
+
+outputs:
+  status:
+    description: 'HTTP status code returned by LayoutAura API'
+  response:
+    description: 'Raw JSON response body from LayoutAura API'
+
+runs:
+  using: 'node20'
+  main: 'index.js'
