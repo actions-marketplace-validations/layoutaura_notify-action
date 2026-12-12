@@ -1,4 +1,4 @@
-name: 'LayoutAura Notify (SMS, Email & Push)'
+name: 'LayoutAura'
 description: 'Send transactional SMS, Email, and Push notifications with automatic provider failover via LayoutAura Notification Engine.'
 author: 'LayoutAura'
 branding:
